@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAXTRON E HUB | Shop Smart</title>
+<meta name="description" content="Discover everyday essentials at PAXTRON E HUB.">
+<style>
+:root{--ink:#172033;--muted:#697386;--brand:#5b45e0;--accent:#ffb547;--bg:#f5f6fb;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 14px #15204412}
+.top{max-width:1200px;margin:auto;padding:15px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-size:22px;font-weight:900;letter-spacing:-.8px;color:var(--brand);white-space:nowrap}.logo span{color:var(--ink)}
+.search{flex:1;display:flex;background:#f0f1f7;border-radius:12px;overflow:hidden}.search input{border:0;background:transparent;padding:13px;width:100%;outline:none;font-size:14px}.search button{border:0;background:var(--brand);color:#fff;padding:0 18px;font-weight:bold}
+.cart{border:0;background:#171d31;color:#fff;padding:12px 16px;border-radius:12px;font-weight:bold;white-space:nowrap}
+.hero{max-width:1160px;margin:24px auto;padding:44px 34px;border-radius:24px;background:linear-gradient(115deg,#20194f,#5b45e0 58%,#8d7bff);color:white;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:0 0 14px}.hero p{color:#e4e0ff;max-width:510px;line-height:1.6}.hero .pill{display:inline-block;background:var(--accent);color:#2b2346;padding:9px 14px;border-radius:30px;font-weight:bold;font-size:12px}
+.hero-art{font-size:100px;filter:drop-shadow(0 12px 14px #100c3344)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px 40px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px}.section-head h2{margin:0;font-size:23px}
+.categories{display:flex;gap:10px;overflow:auto;padding:3px 0 12px}.cat{border:1px solid #e2e4ed;background:white;border-radius:30px;padding:10px 16px;white-space:nowrap;cursor:pointer;font-weight:600;color:#465066}.cat.active,.cat:hover{background:var(--brand);color:white;border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 4px 18px #1820440b;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 9px 24px #18204418}.photo{height:170px;background:#eceef5;position:relative}.photo img{width:100%;height:100%;object-fit:cover}.tag{position:absolute;top:10px;left:10px;background:#fff;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:bold}.details{padding:13px}.category{font-size:11px;color:var(--muted)}.details h3{font-size:14px;margin:6px 0;min-height:34px}.rating{font-size:12px;color:#d28a12}.price{font-size:17px;font-weight:800;margin:8px 0}.old{font-size:12px;color:#9299a8;text-decoration:line-through;margin-left:5px;font-weight:normal}.add{width:100%;border:0;border-radius:9px;background:#eeeaff;color:var(--brand);padding:10px;font-weight:bold;cursor:pointer}.add:hover{background:var(--brand);color:white}
+footer{background:#171d31;color:#c8ccda;padding:28px 20px;text-align:center;font-size:13px;line-height:1.7}.empty{padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
+.cart-panel{position:fixed;right:16px;top:82px;width:min(360px,calc(100vw - 32px));background:white;border-radius:16px;box-shadow:0 12px 50px #11182730;padding:18px;z-index:10;display:none}.cart-panel.show{display:block}.cart-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:10px 0;font-size:13px}.checkout{width:100%;background:var(--brand);color:white;border:0;border-radius:10px;padding:12px;font-weight:bold;margin-top:12px;cursor:pointer}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.hero-art{font-size:70px}}
+@media(max-width:600px){.top{flex-wrap:wrap;gap:10px}.logo{font-size:19px}.search{order:3;flex-basis:100%}.hero{margin:14px 12px;padding:28px 22px}.hero-art{font-size:48px}.wrap{padding:0 12px 30px}.grid{grid-template-columns:repeat(2,1fr);gap:11px}.photo{height:140px}.details{padding:10px}.details h3{font-size:13px}}
+</style></head>
+<body>
+<header><div class="top"><div class="logo">PAXTRON <span>E HUB</span></div>
+<div class="search"><input id="search" placeholder="Search 150 products..." aria-label="Search products"><button onclick="render()">Search</button></div>
+<button class="cart" onclick="toggleCart()">🛒 Cart <span id="count">0</span></button></div></header>
+<section class="hero"><div><span class="pill">YOUR EVERYDAY MARKETPLACE</span><h1>Shop smart.<br>Live better.</h1><p>Explore useful finds across electronics, fashion, home, beauty and more — all in one place.</p></div><div class="hero-art">🛍️</div></section>
+<main class="wrap"><div class="section-head"><h2>Shop by category</h2></div><div class="categories" id="categories"></div>
+<div class="section-head"><h2 id="heading">Popular picks</h2><span id="resultCount" style="color:#697386;font-size:13px"></span></div><div class="grid" id="grid"></div></main>
+<div class="cart-panel" id="cartPanel"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Your cart</h3><button onclick="toggleCart()" style="border:0;background:none;font-size:20px">×</button></div><div id="cartItems"></div><div id="total" style="font-weight:bold;margin-top:12px"></div><button class="checkout" onclick="checkout()">Continue to checkout</button></div>
+<footer><b>PAXTRON E HUB</b><br>Shop smart. Live better.<br><span>Demo storefront — product images load from Unsplash. Checkout is a demonstration and does not process payments.</span></footer>
+<script>
+let products=[],active='All',cart=[];
+const categories=['All',...['Electronics','Fashion','Home & Kitchen','Beauty','Sports','Books','Toys & Games','Automotive','Groceries','Stationery']];
+fetch('./products.json').then(r=>r.json()).then(d=>{products=d;buildCats();render()}).catch(()=>{document.getElementById('grid').innerHTML='<div class="empty">Could not load products.json. Make sure it is uploaded beside index.html.</div>'});
+function buildCats(){document.getElementById('categories').innerHTML=categories.map(c=>`<button class="cat ${c===active?'active':''}" onclick="setCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('')}
+function setCat(c){active=c;buildCats();render()}
+function render(){let q=(document.getElementById('search').value||'').toLowerCase();let list=products.filter(p=>(active==='All'||p.category===active)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));document.getElementById('heading').textContent=active==='All'?'Popular picks':active;document.getElementById('resultCount').textContent=list.length+' products';document.getElementById('grid').innerHTML=list.length?list.map(p=>`<article class="card"><div class="photo"><img loading="lazy" src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/600x450/eceef5/5b45e0?text=PAXTRON+E+HUB'"><span class="tag">SAVE 18%</span></div><div class="details"><div class="category">${p.category}</div><h3>${p.name}</h3><div class="rating">★ ${p.rating} / 5</div><div class="price">₹${p.price.toLocaleString('en-IN')} <span class="old">₹${p.oldPrice.toLocaleString('en-IN')}</span></div><button class="add" onclick="addCart(${p.id})">＋ Add to cart</button></div></article>`).join(''):'<div class="empty">No products found. Try another search.</div>'}
+document.getElementById('search').addEventListener('input',render);
+function addCart(id){let p=products.find(x=>x.id===id),item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...p,qty:1});updateCart()}
+function updateCart(){document.getElementById('count').textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><span>${x.name} × ${x.qty}</span><b>₹${(x.price*x.qty).toLocaleString('en-IN')}</b></div>`).join(''):'<p>Your cart is empty.</p>';document.getElementById('total').textContent='Total: ₹'+cart.reduce((s,x)=>s+x.price*x.qty,0).toLocaleString('en-IN')}
+function toggleCart(){document.getElementById('cartPanel').classList.toggle('show');updateCart()}
+function checkout(){alert('Thanks for exploring PAXTRON E HUB! This demo does not accept payments yet. Add a real payment and order system before taking customer orders.')}
+</script></body></html>
